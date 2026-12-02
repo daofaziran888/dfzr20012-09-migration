@@ -1,0 +1,1097 @@
+{
+  "format": "contract-review.rule-package/1",
+  "manifest": {
+    "format": "contract-review.rule-package/1",
+    "package_id": "contract-clause-rules",
+    "version": "2.0.0",
+    "schema": 1,
+    "created_at": "2026-12-02T08:29:33+08:00",
+    "checksum_algorithm": "sha256:canonical-json",
+    "rules_digest": "sha256:eb9fff81f4eb967c578affa9ba58f14c3f3ee177b407ffa62a527dd692d488f4",
+    "rule_count": 20,
+    "enabled_count": 19,
+    "disabled_count": 1,
+    "matcher_dialect": "keyword-substring + python-regex(v1)",
+    "source": {
+      "kind": "legacy-rules-migration",
+      "legacy_format": "legacy-flat-rules/1",
+      "legacy_rules_digest": "sha256:735c6b20b695c337b601d05a10550ff74e542232d49161d3ae5c643827822ea2",
+      "legacy_codes": [
+        "R001",
+        "R002",
+        "R003",
+        "R004",
+        "R005",
+        "R006",
+        "R007",
+        "R008",
+        "R009",
+        "R010",
+        "R011",
+        "R012",
+        "R013",
+        "R014",
+        "R015",
+        "R016",
+        "R017",
+        "R018",
+        "R019",
+        "R020"
+      ],
+      "legacy_operational_state_id": "legacy-operational-state-2026-11-30",
+      "legacy_operational_state_digest": "sha256:a66328b0d7ba82a1fce3c42731ba02eb9d1e9072eb670bfe11a64502e655404e",
+      "migrated_at": "2026-12-02T08:29:33+08:00"
+    },
+    "migration_decisions": [
+      {
+        "legacy_code": "R008",
+        "enabled": false,
+        "decision": "停用迁移",
+        "reason": "单方解约权规则在多份合同条款上误报，法务决定停用，待修订后以新版本规则包回归",
+        "operator": "张法务",
+        "decided_at": "2026-11-20T10:15:00+08:00",
+        "evidence": "审查规则 RULE-0005（生效版本 vR008）禁用留痕；停用单 DEACT-R008-20261120"
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "R001",
+      "legacy_code": "R001",
+      "name": "违约金过高",
+      "category": "责任条款",
+      "severity": "高风险",
+      "keywords": [
+        "违约金",
+        "罚则",
+        "赔偿金"
+      ],
+      "patterns": [
+        "违约金[^。]*超过[^。]*[百千万亿]分之[一二三四五六七八九十]"
+      ],
+      "matchers": [
+        {
+          "type": "keyword",
+          "value": "违约金"
+        },
+        {
+          "type": "keyword",
+          "value": "罚则"
+        },
+        {
+          "type": "keyword",
+          "value": "赔偿金"
+        },
+        {
+          "type": "regex",
+          "pattern": "违约金[^。]*超过[^。]*[百千万亿]分之[一二三四五六七八九十]",
+          "flags": 0
+        }
+      ],
+      "suggestion": "建议将违约金上限设定为实际损失的1.3倍以内，或不超过合同总额的20%。",
+      "resolution": "调整违约金比例至合理范围",
+      "enabled": true,
+      "status": "active",
+      "provenance": {
+        "origin": "legacy-flat-definition",
+        "source": "app.services.rule_engine.RULES",
+        "legacy_id": "R001",
+        "legacy_name": "违约金过高",
+        "matchers_migrated_unchanged": true,
+        "migrated_at": "2026-12-02T08:29:33+08:00",
+        "operational_decision": null
+      }
+    },
+    {
+      "id": "R002",
+      "legacy_code": "R002",
+      "name": "责任限制缺失",
+      "category": "责任条款",
+      "severity": "高风险",
+      "keywords": [
+        "责任限制",
+        "责任上限",
+        "赔偿上限",
+        "责任豁免"
+      ],
+      "patterns": [
+        "(未|没有|不|无).{0,10}(约定|设定|明确).{0,6}责任(限制|上限)"
+      ],
+      "matchers": [
+        {
+          "type": "keyword",
+          "value": "责任限制"
+        },
+        {
+          "type": "keyword",
+          "value": "责任上限"
+        },
+        {
+          "type": "keyword",
+          "value": "赔偿上限"
+        },
+        {
+          "type": "keyword",
+          "value": "责任豁免"
+        },
+        {
+          "type": "regex",
+          "pattern": "(未|没有|不|无).{0,10}(约定|设定|明确).{0,6}责任(限制|上限)",
+          "flags": 0
+        }
+      ],
+      "suggestion": "建议增加责任限制条款，明确约定赔偿上限，避免无限责任风险。",
+      "resolution": "补充责任限制条款，设定赔偿上限",
+      "enabled": true,
+      "status": "active",
+      "provenance": {
+        "origin": "legacy-flat-definition",
+        "source": "app.services.rule_engine.RULES",
+        "legacy_id": "R002",
+        "legacy_name": "责任限制缺失",
+        "matchers_migrated_unchanged": true,
+        "migrated_at": "2026-12-02T08:29:33+08:00",
+        "operational_decision": null
+      }
+    },
+    {
+      "id": "R003",
+      "legacy_code": "R003",
+      "name": "知识产权归属不明",
+      "category": "知识产权",
+      "severity": "高风险",
+      "keywords": [
+        "知识产权",
+        "著作权",
+        "专利权",
+        "商标权",
+        "技术成果"
+      ],
+      "patterns": [
+        "知识产权[^。]*归属[^。]*(不明|未定|模糊|未约定)"
+      ],
+      "matchers": [
+        {
+          "type": "keyword",
+          "value": "知识产权"
+        },
+        {
+          "type": "keyword",
+          "value": "著作权"
+        },
+        {
+          "type": "keyword",
+          "value": "专利权"
+        },
+        {
+          "type": "keyword",
+          "value": "商标权"
+        },
+        {
+          "type": "keyword",
+          "value": "技术成果"
+        },
+        {
+          "type": "regex",
+          "pattern": "知识产权[^。]*归属[^。]*(不明|未定|模糊|未约定)",
+          "flags": 0
+        }
+      ],
+      "suggestion": "建议明确知识产权归属，区分背景知识产权和项目成果知识产权，约定使用范围和期限。",
+      "resolution": "明确知识产权归属和使用范围",
+      "enabled": true,
+      "status": "active",
+      "provenance": {
+        "origin": "legacy-flat-definition",
+        "source": "app.services.rule_engine.RULES",
+        "legacy_id": "R003",
+        "legacy_name": "知识产权归属不明",
+        "matchers_migrated_unchanged": true,
+        "migrated_at": "2026-12-02T08:29:33+08:00",
+        "operational_decision": null
+      }
+    },
+    {
+      "id": "R004",
+      "legacy_code": "R004",
+      "name": "保密条款范围过宽",
+      "category": "保密条款",
+      "severity": "中风险",
+      "keywords": [
+        "保密",
+        "机密",
+        "商业秘密",
+        "保密义务"
+      ],
+      "patterns": [
+        "保密.{0,15}(范围|期限|义务).{0,20}(不限|无限|永久|一切)"
+      ],
+      "matchers": [
+        {
+          "type": "keyword",
+          "value": "保密"
+        },
+        {
+          "type": "keyword",
+          "value": "机密"
+        },
+        {
+          "type": "keyword",
+          "value": "商业秘密"
+        },
+        {
+          "type": "keyword",
+          "value": "保密义务"
+        },
+        {
+          "type": "regex",
+          "pattern": "保密.{0,15}(范围|期限|义务).{0,20}(不限|无限|永久|一切)",
+          "flags": 0
+        }
+      ],
+      "suggestion": "建议限定保密范围和期限，明确保密信息的定义边界，避免无限期保密义务。",
+      "resolution": "限定保密范围和期限至合理区间",
+      "enabled": true,
+      "status": "active",
+      "provenance": {
+        "origin": "legacy-flat-definition",
+        "source": "app.services.rule_engine.RULES",
+        "legacy_id": "R004",
+        "legacy_name": "保密条款范围过宽",
+        "matchers_migrated_unchanged": true,
+        "migrated_at": "2026-12-02T08:29:33+08:00",
+        "operational_decision": null
+      }
+    },
+    {
+      "id": "R005",
+      "legacy_code": "R005",
+      "name": "管辖条款不利",
+      "category": "争议解决",
+      "severity": "中风险",
+      "keywords": [
+        "管辖",
+        "仲裁",
+        "诉讼地",
+        "争议解决"
+      ],
+      "patterns": [
+        "由.{0,15}(人民法院|仲裁机构).{0,10}(管辖|受理|仲裁)"
+      ],
+      "matchers": [
+        {
+          "type": "keyword",
+          "value": "管辖"
+        },
+        {
+          "type": "keyword",
+          "value": "仲裁"
+        },
+        {
+          "type": "keyword",
+          "value": "诉讼地"
+        },
+        {
+          "type": "keyword",
+          "value": "争议解决"
+        },
+        {
+          "type": "regex",
+          "pattern": "由.{0,15}(人民法院|仲裁机构).{0,10}(管辖|受理|仲裁)",
+          "flags": 0
+        }
+      ],
+      "suggestion": "建议选择对己方有利的管辖法院或仲裁机构，避免异地诉讼增加维权成本。",
+      "resolution": "调整管辖地至己方所在地",
+      "enabled": true,
+      "status": "active",
+      "provenance": {
+        "origin": "legacy-flat-definition",
+        "source": "app.services.rule_engine.RULES",
+        "legacy_id": "R005",
+        "legacy_name": "管辖条款不利",
+        "matchers_migrated_unchanged": true,
+        "migrated_at": "2026-12-02T08:29:33+08:00",
+        "operational_decision": null
+      }
+    },
+    {
+      "id": "R006",
+      "legacy_code": "R006",
+      "name": "付款条件不明确",
+      "category": "支付条款",
+      "severity": "中风险",
+      "keywords": [
+        "付款",
+        "支付",
+        "结算",
+        "价款"
+      ],
+      "patterns": [
+        "(付款|支付|结算).{0,15}(条件|方式|期限).{0,10}(未|不|无).{0,6}(明|约定|确定)"
+      ],
+      "matchers": [
+        {
+          "type": "keyword",
+          "value": "付款"
+        },
+        {
+          "type": "keyword",
+          "value": "支付"
+        },
+        {
+          "type": "keyword",
+          "value": "结算"
+        },
+        {
+          "type": "keyword",
+          "value": "价款"
+        },
+        {
+          "type": "regex",
+          "pattern": "(付款|支付|结算).{0,15}(条件|方式|期限).{0,10}(未|不|无).{0,6}(明|约定|确定)",
+          "flags": 0
+        }
+      ],
+      "suggestion": "建议明确付款条件、时间和方式，增加验收后付款的节点约定。",
+      "resolution": "明确付款节点、条件和验收标准",
+      "enabled": true,
+      "status": "active",
+      "provenance": {
+        "origin": "legacy-flat-definition",
+        "source": "app.services.rule_engine.RULES",
+        "legacy_id": "R006",
+        "legacy_name": "付款条件不明确",
+        "matchers_migrated_unchanged": true,
+        "migrated_at": "2026-12-02T08:29:33+08:00",
+        "operational_decision": null
+      }
+    },
+    {
+      "id": "R007",
+      "legacy_code": "R007",
+      "name": "验收标准缺失",
+      "category": "交付条款",
+      "severity": "中风险",
+      "keywords": [
+        "验收",
+        "交付",
+        "合格",
+        "质保"
+      ],
+      "patterns": [
+        "(验收|交付|质保).{0,10}(标准|条件|要求).{0,10}(未|不|无).{0,6}(明|约定)"
+      ],
+      "matchers": [
+        {
+          "type": "keyword",
+          "value": "验收"
+        },
+        {
+          "type": "keyword",
+          "value": "交付"
+        },
+        {
+          "type": "keyword",
+          "value": "合格"
+        },
+        {
+          "type": "keyword",
+          "value": "质保"
+        },
+        {
+          "type": "regex",
+          "pattern": "(验收|交付|质保).{0,10}(标准|条件|要求).{0,10}(未|不|无).{0,6}(明|约定)",
+          "flags": 0
+        }
+      ],
+      "suggestion": "建议补充验收标准和验收流程，包括验收时间、方式和不合格处理。",
+      "resolution": "补充验收标准和流程",
+      "enabled": true,
+      "status": "active",
+      "provenance": {
+        "origin": "legacy-flat-definition",
+        "source": "app.services.rule_engine.RULES",
+        "legacy_id": "R007",
+        "legacy_name": "验收标准缺失",
+        "matchers_migrated_unchanged": true,
+        "migrated_at": "2026-12-02T08:29:33+08:00",
+        "operational_decision": null
+      }
+    },
+    {
+      "id": "R008",
+      "legacy_code": "R008",
+      "name": "单方解约权不平",
+      "category": "终止条款",
+      "severity": "高风险",
+      "keywords": [
+        "解除",
+        "解约",
+        "终止",
+        "单方解除"
+      ],
+      "patterns": [
+        "(甲方|乙方|卖方|买方).{0,15}(有权|可以).{0,10}(单方|任意|随时).{0,10}(解除|终止)"
+      ],
+      "matchers": [
+        {
+          "type": "keyword",
+          "value": "解除"
+        },
+        {
+          "type": "keyword",
+          "value": "解约"
+        },
+        {
+          "type": "keyword",
+          "value": "终止"
+        },
+        {
+          "type": "keyword",
+          "value": "单方解除"
+        },
+        {
+          "type": "regex",
+          "pattern": "(甲方|乙方|卖方|买方).{0,15}(有权|可以).{0,10}(单方|任意|随时).{0,10}(解除|终止)",
+          "flags": 0
+        }
+      ],
+      "suggestion": "建议平衡双方解除权，明确解除条件和程序，避免给予单方过度解除权。",
+      "resolution": "平衡双方的合同解除权",
+      "enabled": false,
+      "status": "disabled",
+      "provenance": {
+        "origin": "legacy-flat-definition",
+        "source": "app.services.rule_engine.RULES",
+        "legacy_id": "R008",
+        "legacy_name": "单方解约权不平",
+        "matchers_migrated_unchanged": true,
+        "migrated_at": "2026-12-02T08:29:33+08:00",
+        "operational_decision": {
+          "state": "disabled",
+          "reason": "单方解约权规则在多份合同条款上误报，法务决定停用，待修订后以新版本规则包回归",
+          "operator": "张法务",
+          "decided_at": "2026-11-20T10:15:00+08:00",
+          "evidence": "审查规则 RULE-0005（生效版本 vR008）禁用留痕；停用单 DEACT-R008-20261120",
+          "state_id": "legacy-operational-state-2026-11-30"
+        }
+      }
+    },
+    {
+      "id": "R009",
+      "legacy_code": "R009",
+      "name": "不可抗力条款缺失",
+      "category": "免责条款",
+      "severity": "中风险",
+      "keywords": [
+        "不可抗力",
+        "意外事件",
+        "免责"
+      ],
+      "patterns": [
+        "(未|没有|不|无).{0,10}(约定|设定|明确).{0,6}(不可抗力|免责|意外)"
+      ],
+      "matchers": [
+        {
+          "type": "keyword",
+          "value": "不可抗力"
+        },
+        {
+          "type": "keyword",
+          "value": "意外事件"
+        },
+        {
+          "type": "keyword",
+          "value": "免责"
+        },
+        {
+          "type": "regex",
+          "pattern": "(未|没有|不|无).{0,10}(约定|设定|明确).{0,6}(不可抗力|免责|意外)",
+          "flags": 0
+        }
+      ],
+      "suggestion": "建议补充不可抗力条款，明确不可抗力范围、通知义务和后续处理方式。",
+      "resolution": "补充不可抗力条款",
+      "enabled": true,
+      "status": "active",
+      "provenance": {
+        "origin": "legacy-flat-definition",
+        "source": "app.services.rule_engine.RULES",
+        "legacy_id": "R009",
+        "legacy_name": "不可抗力条款缺失",
+        "matchers_migrated_unchanged": true,
+        "migrated_at": "2026-12-02T08:29:33+08:00",
+        "operational_decision": null
+      }
+    },
+    {
+      "id": "R010",
+      "legacy_code": "R010",
+      "name": "合同期限不明确",
+      "category": "期限条款",
+      "severity": "低风险",
+      "keywords": [
+        "期限",
+        "有效期",
+        "终止日期",
+        "到期"
+      ],
+      "patterns": [
+        "(期限|有效期).{0,10}(未|不|无).{0,6}(明|约定|确定)"
+      ],
+      "matchers": [
+        {
+          "type": "keyword",
+          "value": "期限"
+        },
+        {
+          "type": "keyword",
+          "value": "有效期"
+        },
+        {
+          "type": "keyword",
+          "value": "终止日期"
+        },
+        {
+          "type": "keyword",
+          "value": "到期"
+        },
+        {
+          "type": "regex",
+          "pattern": "(期限|有效期).{0,10}(未|不|无).{0,6}(明|约定|确定)",
+          "flags": 0
+        }
+      ],
+      "suggestion": "建议明确合同有效期限和续约条件，避免权利义务悬置。",
+      "resolution": "明确合同期限和续约条件",
+      "enabled": true,
+      "status": "active",
+      "provenance": {
+        "origin": "legacy-flat-definition",
+        "source": "app.services.rule_engine.RULES",
+        "legacy_id": "R010",
+        "legacy_name": "合同期限不明确",
+        "matchers_migrated_unchanged": true,
+        "migrated_at": "2026-12-02T08:29:33+08:00",
+        "operational_decision": null
+      }
+    },
+    {
+      "id": "R011",
+      "legacy_code": "R011",
+      "name": "转让条款限制",
+      "category": "权利义务条款",
+      "severity": "低风险",
+      "keywords": [
+        "转让",
+        "转移",
+        "分包",
+        "转包"
+      ],
+      "patterns": [
+        "(转让|转移).{0,10}(未|不|无).{0,6}(限制|经|同意|允许)"
+      ],
+      "matchers": [
+        {
+          "type": "keyword",
+          "value": "转让"
+        },
+        {
+          "type": "keyword",
+          "value": "转移"
+        },
+        {
+          "type": "keyword",
+          "value": "分包"
+        },
+        {
+          "type": "keyword",
+          "value": "转包"
+        },
+        {
+          "type": "regex",
+          "pattern": "(转让|转移).{0,10}(未|不|无).{0,6}(限制|经|同意|允许)",
+          "flags": 0
+        }
+      ],
+      "suggestion": "建议增加合同权利义务转让的限制条件，需经对方书面同意方可转让。",
+      "resolution": "增加转让限制条款",
+      "enabled": true,
+      "status": "active",
+      "provenance": {
+        "origin": "legacy-flat-definition",
+        "source": "app.services.rule_engine.RULES",
+        "legacy_id": "R011",
+        "legacy_name": "转让条款限制",
+        "matchers_migrated_unchanged": true,
+        "migrated_at": "2026-12-02T08:29:33+08:00",
+        "operational_decision": null
+      }
+    },
+    {
+      "id": "R012",
+      "legacy_code": "R012",
+      "name": "担保条款缺失",
+      "category": "担保条款",
+      "severity": "高风险",
+      "keywords": [
+        "担保",
+        "保证",
+        "抵押",
+        "质押"
+      ],
+      "patterns": [
+        "(未|没有|不|无).{0,10}(要求|约定|提供).{0,6}(担保|保证|抵押|质押)"
+      ],
+      "matchers": [
+        {
+          "type": "keyword",
+          "value": "担保"
+        },
+        {
+          "type": "keyword",
+          "value": "保证"
+        },
+        {
+          "type": "keyword",
+          "value": "抵押"
+        },
+        {
+          "type": "keyword",
+          "value": "质押"
+        },
+        {
+          "type": "regex",
+          "pattern": "(未|没有|不|无).{0,10}(要求|约定|提供).{0,6}(担保|保证|抵押|质押)",
+          "flags": 0
+        }
+      ],
+      "suggestion": "建议增加担保条款，要求对方提供履约担保，降低交易风险。",
+      "resolution": "增加履约担保条款",
+      "enabled": true,
+      "status": "active",
+      "provenance": {
+        "origin": "legacy-flat-definition",
+        "source": "app.services.rule_engine.RULES",
+        "legacy_id": "R012",
+        "legacy_name": "担保条款缺失",
+        "matchers_migrated_unchanged": true,
+        "migrated_at": "2026-12-02T08:29:33+08:00",
+        "operational_decision": null
+      }
+    },
+    {
+      "id": "R013",
+      "legacy_code": "R013",
+      "name": "竞业限制不合理",
+      "category": "限制条款",
+      "severity": "中风险",
+      "keywords": [
+        "竞业",
+        "限制",
+        "排他",
+        "独家"
+      ],
+      "patterns": [
+        "(竞业|排他|独家).{0,15}(不限|无限|永久|一切|所有)"
+      ],
+      "matchers": [
+        {
+          "type": "keyword",
+          "value": "竞业"
+        },
+        {
+          "type": "keyword",
+          "value": "限制"
+        },
+        {
+          "type": "keyword",
+          "value": "排他"
+        },
+        {
+          "type": "keyword",
+          "value": "独家"
+        },
+        {
+          "type": "regex",
+          "pattern": "(竞业|排他|独家).{0,15}(不限|无限|永久|一切|所有)",
+          "flags": 0
+        }
+      ],
+      "suggestion": "建议合理限定竞业限制的范围、地域和期限，避免过度限制正常经营。",
+      "resolution": "合理限定竞业范围和期限",
+      "enabled": true,
+      "status": "active",
+      "provenance": {
+        "origin": "legacy-flat-definition",
+        "source": "app.services.rule_engine.RULES",
+        "legacy_id": "R013",
+        "legacy_name": "竞业限制不合理",
+        "matchers_migrated_unchanged": true,
+        "migrated_at": "2026-12-02T08:29:33+08:00",
+        "operational_decision": null
+      }
+    },
+    {
+      "id": "R014",
+      "legacy_code": "R014",
+      "name": "损害赔偿范围不清",
+      "category": "责任条款",
+      "severity": "高风险",
+      "keywords": [
+        "损害赔偿",
+        "损失",
+        "赔偿范围",
+        "间接损失"
+      ],
+      "patterns": [
+        "(赔偿|损失).{0,10}(范围|计算).{0,10}(未|不|无).{0,6}(明|约定)"
+      ],
+      "matchers": [
+        {
+          "type": "keyword",
+          "value": "损害赔偿"
+        },
+        {
+          "type": "keyword",
+          "value": "损失"
+        },
+        {
+          "type": "keyword",
+          "value": "赔偿范围"
+        },
+        {
+          "type": "keyword",
+          "value": "间接损失"
+        },
+        {
+          "type": "regex",
+          "pattern": "(赔偿|损失).{0,10}(范围|计算).{0,10}(未|不|无).{0,6}(明|约定)",
+          "flags": 0
+        }
+      ],
+      "suggestion": "建议明确损害赔偿范围和计算方式，是否包含间接损失和预期利益损失。",
+      "resolution": "明确损害赔偿范围和计算方式",
+      "enabled": true,
+      "status": "active",
+      "provenance": {
+        "origin": "legacy-flat-definition",
+        "source": "app.services.rule_engine.RULES",
+        "legacy_id": "R014",
+        "legacy_name": "损害赔偿范围不清",
+        "matchers_migrated_unchanged": true,
+        "migrated_at": "2026-12-02T08:29:33+08:00",
+        "operational_decision": null
+      }
+    },
+    {
+      "id": "R015",
+      "legacy_code": "R015",
+      "name": "争议解决方式单一",
+      "category": "争议解决",
+      "severity": "低风险",
+      "keywords": [
+        "争议",
+        "纠纷",
+        "协商",
+        "和解"
+      ],
+      "patterns": [
+        "(争议|纠纷).{0,10}(直接|径直|立即).{0,10}(诉讼|仲裁)"
+      ],
+      "matchers": [
+        {
+          "type": "keyword",
+          "value": "争议"
+        },
+        {
+          "type": "keyword",
+          "value": "纠纷"
+        },
+        {
+          "type": "keyword",
+          "value": "协商"
+        },
+        {
+          "type": "keyword",
+          "value": "和解"
+        },
+        {
+          "type": "regex",
+          "pattern": "(争议|纠纷).{0,10}(直接|径直|立即).{0,10}(诉讼|仲裁)",
+          "flags": 0
+        }
+      ],
+      "suggestion": "建议增加协商、调解等前置纠纷解决机制，减少诉讼成本。",
+      "resolution": "增加协商调解等多元争议解决方式",
+      "enabled": true,
+      "status": "active",
+      "provenance": {
+        "origin": "legacy-flat-definition",
+        "source": "app.services.rule_engine.RULES",
+        "legacy_id": "R015",
+        "legacy_name": "争议解决方式单一",
+        "matchers_migrated_unchanged": true,
+        "migrated_at": "2026-12-02T08:29:33+08:00",
+        "operational_decision": null
+      }
+    },
+    {
+      "id": "R016",
+      "legacy_code": "R016",
+      "name": "法律适用不明确",
+      "category": "法律适用",
+      "severity": "低风险",
+      "keywords": [
+        "法律适用",
+        "适用法律",
+        "准据法"
+      ],
+      "patterns": [
+        "(法律适用|适用法律|准据法).{0,10}(未|不|无).{0,6}(明|约定|确定)"
+      ],
+      "matchers": [
+        {
+          "type": "keyword",
+          "value": "法律适用"
+        },
+        {
+          "type": "keyword",
+          "value": "适用法律"
+        },
+        {
+          "type": "keyword",
+          "value": "准据法"
+        },
+        {
+          "type": "regex",
+          "pattern": "(法律适用|适用法律|准据法).{0,10}(未|不|无).{0,6}(明|约定|确定)",
+          "flags": 0
+        }
+      ],
+      "suggestion": "建议明确约定适用法律，避免跨境或跨区域法律适用争议。",
+      "resolution": "明确约定适用法律",
+      "enabled": true,
+      "status": "active",
+      "provenance": {
+        "origin": "legacy-flat-definition",
+        "source": "app.services.rule_engine.RULES",
+        "legacy_id": "R016",
+        "legacy_name": "法律适用不明确",
+        "matchers_migrated_unchanged": true,
+        "migrated_at": "2026-12-02T08:29:33+08:00",
+        "operational_decision": null
+      }
+    },
+    {
+      "id": "R017",
+      "legacy_code": "R017",
+      "name": "通知送达条款缺失",
+      "category": "程序条款",
+      "severity": "低风险",
+      "keywords": [
+        "通知",
+        "送达",
+        "通讯地址",
+        "联系"
+      ],
+      "patterns": [
+        "(未|没有|不|无).{0,10}(约定|设定|明确).{0,6}(通知|送达|送达地址|通讯地址|联系方式)"
+      ],
+      "matchers": [
+        {
+          "type": "keyword",
+          "value": "通知"
+        },
+        {
+          "type": "keyword",
+          "value": "送达"
+        },
+        {
+          "type": "keyword",
+          "value": "通讯地址"
+        },
+        {
+          "type": "keyword",
+          "value": "联系"
+        },
+        {
+          "type": "regex",
+          "pattern": "(未|没有|不|无).{0,10}(约定|设定|明确).{0,6}(通知|送达|送达地址|通讯地址|联系方式)",
+          "flags": 0
+        }
+      ],
+      "suggestion": "建议补充通知送达条款，明确双方有效通讯地址和送达方式。",
+      "resolution": "补充通知送达条款",
+      "enabled": true,
+      "status": "active",
+      "provenance": {
+        "origin": "legacy-flat-definition",
+        "source": "app.services.rule_engine.RULES",
+        "legacy_id": "R017",
+        "legacy_name": "通知送达条款缺失",
+        "matchers_migrated_unchanged": true,
+        "migrated_at": "2026-12-02T08:29:33+08:00",
+        "operational_decision": null
+      }
+    },
+    {
+      "id": "R018",
+      "legacy_code": "R018",
+      "name": "税费承担不明确",
+      "category": "财务条款",
+      "severity": "低风险",
+      "keywords": [
+        "税费",
+        "税金",
+        "发票",
+        "增值税"
+      ],
+      "patterns": [
+        "(税费|税金|税负).{0,10}(由|承担).{0,10}(未|不|无).{0,6}(明|约)"
+      ],
+      "matchers": [
+        {
+          "type": "keyword",
+          "value": "税费"
+        },
+        {
+          "type": "keyword",
+          "value": "税金"
+        },
+        {
+          "type": "keyword",
+          "value": "发票"
+        },
+        {
+          "type": "keyword",
+          "value": "增值税"
+        },
+        {
+          "type": "regex",
+          "pattern": "(税费|税金|税负).{0,10}(由|承担).{0,10}(未|不|无).{0,6}(明|约)",
+          "flags": 0
+        }
+      ],
+      "suggestion": "建议明确约定税费承担方和发票开具要求，避免税务风险。",
+      "resolution": "明确税费承担和发票要求",
+      "enabled": true,
+      "status": "active",
+      "provenance": {
+        "origin": "legacy-flat-definition",
+        "source": "app.services.rule_engine.RULES",
+        "legacy_id": "R018",
+        "legacy_name": "税费承担不明确",
+        "matchers_migrated_unchanged": true,
+        "migrated_at": "2026-12-02T08:29:33+08:00",
+        "operational_decision": null
+      }
+    },
+    {
+      "id": "R019",
+      "legacy_code": "R019",
+      "name": "合同价款含税不清",
+      "category": "财务条款",
+      "severity": "中风险",
+      "keywords": [
+        "含税",
+        "不含税",
+        "税额",
+        "税后"
+      ],
+      "patterns": [
+        "(价款|金额|费用|价格).{0,10}(未|不|无).{0,6}(说明|注明|明确).{0,6}(含税|不含税|税)"
+      ],
+      "matchers": [
+        {
+          "type": "keyword",
+          "value": "含税"
+        },
+        {
+          "type": "keyword",
+          "value": "不含税"
+        },
+        {
+          "type": "keyword",
+          "value": "税额"
+        },
+        {
+          "type": "keyword",
+          "value": "税后"
+        },
+        {
+          "type": "regex",
+          "pattern": "(价款|金额|费用|价格).{0,10}(未|不|无).{0,6}(说明|注明|明确).{0,6}(含税|不含税|税)",
+          "flags": 0
+        }
+      ],
+      "suggestion": "建议明确合同价款是否含税，以及增值税等税费的承担方式。",
+      "resolution": "明确价款是否含税及税率",
+      "enabled": true,
+      "status": "active",
+      "provenance": {
+        "origin": "legacy-flat-definition",
+        "source": "app.services.rule_engine.RULES",
+        "legacy_id": "R019",
+        "legacy_name": "合同价款含税不清",
+        "matchers_migrated_unchanged": true,
+        "migrated_at": "2026-12-02T08:29:33+08:00",
+        "operational_decision": null
+      }
+    },
+    {
+      "id": "R020",
+      "legacy_code": "R020",
+      "name": "违约金与定金并存",
+      "category": "责任条款",
+      "severity": "高风险",
+      "keywords": [
+        "违约金",
+        "定金",
+        "并存",
+        "同时"
+      ],
+      "patterns": [
+        "违约金.*定金|定金.*违约金"
+      ],
+      "matchers": [
+        {
+          "type": "keyword",
+          "value": "违约金"
+        },
+        {
+          "type": "keyword",
+          "value": "定金"
+        },
+        {
+          "type": "keyword",
+          "value": "并存"
+        },
+        {
+          "type": "keyword",
+          "value": "同时"
+        },
+        {
+          "type": "regex",
+          "pattern": "违约金.*定金|定金.*违约金",
+          "flags": 0
+        }
+      ],
+      "suggestion": "违约金和定金不能同时适用，建议明确选择其一作为违约责任形式。",
+      "resolution": "明确违约金与定金的择一适用",
+      "enabled": true,
+      "status": "active",
+      "provenance": {
+        "origin": "legacy-flat-definition",
+        "source": "app.services.rule_engine.RULES",
+        "legacy_id": "R020",
+        "legacy_name": "违约金与定金并存",
+        "matchers_migrated_unchanged": true,
+        "migrated_at": "2026-12-02T08:29:33+08:00",
+        "operational_decision": null
+      }
+    }
+  ],
+  "checksum": "sha256:ccaf47e2eee2af9cb3868e0aa1c79e29167dc04e05f70458ba91072d4767e100"
+}

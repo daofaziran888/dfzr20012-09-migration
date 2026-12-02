@@ -1,0 +1,610 @@
+{
+  "generated_at": "2026-12-02T08:29:33+08:00",
+  "overall_replayable": true,
+  "summary": {
+    "version_set_count": 2,
+    "run_count": 2,
+    "run_replay_mismatches": 0,
+    "report_count": 4,
+    "risk_count": 34,
+    "legacy_evidence_gaps": 5,
+    "evidence_failures": 0,
+    "conflict_count": 1
+  },
+  "version_sets": [
+    {
+      "key": "legacy-rules:sha256:735c6b20b695c337b601d05a10550ff74e542232d49161d3ae5c643827822ea2",
+      "kind": "legacy-rules",
+      "label": "旧定义 R001-R020#735c6b20b695",
+      "digest": "sha256:735c6b20b695c337b601d05a10550ff74e542232d49161d3ae5c643827822ea2",
+      "used_by": {
+        "runs": [
+          1
+        ],
+        "reports": [
+          3
+        ],
+        "risks": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      },
+      "definitions_available": true,
+      "replayable": true,
+      "channel": "legacy-definition-pinned",
+      "rule_count": 20,
+      "enabled_count": 20
+    },
+    {
+      "key": "rule-package:sha256:ccaf47e2eee2af9cb3868e0aa1c79e29167dc04e05f70458ba91072d4767e100",
+      "kind": "rule-package",
+      "label": "规则包 contract-clause-rules@2.0.0#ccaf47e2eee2",
+      "digest": "sha256:ccaf47e2eee2af9cb3868e0aa1c79e29167dc04e05f70458ba91072d4767e100",
+      "used_by": {
+        "runs": [
+          2
+        ],
+        "reports": [
+          4
+        ],
+        "risks": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34
+        ]
+      },
+      "definitions_available": true,
+      "replayable": true,
+      "channel": "rule-package-pinned",
+      "rule_count": 20,
+      "enabled_count": 19,
+      "deployment_status": "active"
+    }
+  ],
+  "run_replays": [
+    {
+      "run_id": 1,
+      "run_no": "RUN-0001",
+      "channel": "legacy-definition-online",
+      "version_label": "旧定义 R001-R020#735c6b20b695",
+      "clause_count": 8,
+      "matched": true,
+      "mismatches": []
+    },
+    {
+      "run_id": 2,
+      "run_no": "RUN-0002",
+      "channel": "rule-package-selected",
+      "version_label": "规则包 contract-clause-rules@2.0.0#ccaf47e2eee2",
+      "clause_count": 8,
+      "matched": true,
+      "mismatches": []
+    }
+  ],
+  "reports": [
+    {
+      "report_id": 1,
+      "登记编号": "CLAU-0001",
+      "evidence_status": "missing_version_evidence",
+      "evidence_complete": false,
+      "replayable": false,
+      "traceable_codes": [],
+      "scan_version_field": "scan-v1",
+      "detail": "旧扫描报告只保留 scan 版本字样/旧编号，没有规则集内容摘要证据，按旧编号追溯。"
+    },
+    {
+      "report_id": 2,
+      "登记编号": "CLAU-0002",
+      "evidence_status": "missing_version_evidence",
+      "evidence_complete": false,
+      "replayable": false,
+      "traceable_codes": [],
+      "scan_version_field": "scan-v1",
+      "detail": "旧扫描报告只保留 scan 版本字样/旧编号，没有规则集内容摘要证据，按旧编号追溯。"
+    },
+    {
+      "report_id": 3,
+      "登记编号": "CLAU-RUN-0001",
+      "evidence_status": "verified",
+      "evidence_complete": true,
+      "replayable": true,
+      "version_label": "旧定义 R001-R020#735c6b20b695",
+      "detail": "旧定义版本证据核验通过：旧定义 R001-R020#735c6b20b695"
+    },
+    {
+      "report_id": 4,
+      "登记编号": "CLAU-RUN-0002",
+      "evidence_status": "verified",
+      "evidence_complete": true,
+      "replayable": true,
+      "version_label": "规则包 contract-clause-rules@2.0.0#ccaf47e2eee2",
+      "detail": "版本证据核验通过：规则包 contract-clause-rules@2.0.0#ccaf47e2eee2"
+    }
+  ],
+  "risks": [
+    {
+      "risk_id": 1,
+      "登记编号": "RISK-0001",
+      "风险类型": "违约金过高",
+      "severity": "高风险",
+      "code": "R001",
+      "evidence_status": "missing_version_evidence",
+      "evidence_complete": false,
+      "replay_mode": "legacy_code_only",
+      "traceable_legacy_code": "R001",
+      "definition_present": true,
+      "level_matches_definition": true,
+      "replayable": true,
+      "detail": "旧风险可按旧编号 R001 在保留的旧定义集中重放该规则；但缺少整版规则摘要证据，不能证明当时采用的完整定义集。"
+    },
+    {
+      "risk_id": 2,
+      "登记编号": "RISK-0002",
+      "风险类型": "知识产权归属不明",
+      "severity": "高风险",
+      "code": "R003",
+      "evidence_status": "missing_version_evidence",
+      "evidence_complete": false,
+      "replay_mode": "legacy_code_only",
+      "traceable_legacy_code": "R003",
+      "definition_present": true,
+      "level_matches_definition": true,
+      "replayable": true,
+      "detail": "旧风险可按旧编号 R003 在保留的旧定义集中重放该规则；但缺少整版规则摘要证据，不能证明当时采用的完整定义集。"
+    },
+    {
+      "risk_id": 3,
+      "登记编号": "RISK-0003",
+      "风险类型": "损害赔偿范围不清",
+      "severity": "高风险",
+      "code": "R014",
+      "evidence_status": "missing_version_evidence",
+      "evidence_complete": false,
+      "replay_mode": "legacy_code_only",
+      "traceable_legacy_code": "R014",
+      "definition_present": true,
+      "level_matches_definition": true,
+      "replayable": true,
+      "detail": "旧风险可按旧编号 R014 在保留的旧定义集中重放该规则；但缺少整版规则摘要证据，不能证明当时采用的完整定义集。"
+    },
+    {
+      "risk_id": 4,
+      "登记编号": "RISK-0004",
+      "风险类型": "保密条款范围过宽",
+      "severity": "中风险",
+      "code": "R004",
+      "evidence_status": "missing_version_evidence",
+      "evidence_complete": false,
+      "replay_mode": "legacy_code_only",
+      "traceable_legacy_code": "R004",
+      "definition_present": true,
+      "level_matches_definition": true,
+      "replayable": true,
+      "detail": "旧风险可按旧编号 R004 在保留的旧定义集中重放该规则；但缺少整版规则摘要证据，不能证明当时采用的完整定义集。"
+    },
+    {
+      "risk_id": 5,
+      "登记编号": "RISK-0005",
+      "风险类型": "单方解约权不平衡",
+      "severity": "高风险",
+      "code": "R008",
+      "evidence_status": "missing_version_evidence",
+      "evidence_complete": false,
+      "replay_mode": "legacy_code_only",
+      "traceable_legacy_code": "R008",
+      "definition_present": true,
+      "level_matches_definition": true,
+      "replayable": true,
+      "detail": "旧风险可按旧编号 R008 在保留的旧定义集中重放该规则；但缺少整版规则摘要证据，不能证明当时采用的完整定义集。"
+    },
+    {
+      "risk_id": 6,
+      "登记编号": "RISK-0006",
+      "风险类型": "违约金过高",
+      "severity": "高风险",
+      "code": "R001",
+      "evidence_status": "verified",
+      "evidence_complete": true,
+      "replayable": true,
+      "version_label": "旧定义 R001-R020#735c6b20b695",
+      "detail": "旧定义版本证据核验通过：旧定义 R001-R020#735c6b20b695"
+    },
+    {
+      "risk_id": 7,
+      "登记编号": "RISK-0007",
+      "风险类型": "付款条件不明确",
+      "severity": "中风险",
+      "code": "R006",
+      "evidence_status": "verified",
+      "evidence_complete": true,
+      "replayable": true,
+      "version_label": "旧定义 R001-R020#735c6b20b695",
+      "detail": "旧定义版本证据核验通过：旧定义 R001-R020#735c6b20b695"
+    },
+    {
+      "risk_id": 8,
+      "登记编号": "RISK-0008",
+      "风险类型": "损害赔偿范围不清",
+      "severity": "高风险",
+      "code": "R014",
+      "evidence_status": "verified",
+      "evidence_complete": true,
+      "replayable": true,
+      "version_label": "旧定义 R001-R020#735c6b20b695",
+      "detail": "旧定义版本证据核验通过：旧定义 R001-R020#735c6b20b695"
+    },
+    {
+      "risk_id": 9,
+      "登记编号": "RISK-0009",
+      "风险类型": "违约金与定金并存",
+      "severity": "高风险",
+      "code": "R020",
+      "evidence_status": "verified",
+      "evidence_complete": true,
+      "replayable": true,
+      "version_label": "旧定义 R001-R020#735c6b20b695",
+      "detail": "旧定义版本证据核验通过：旧定义 R001-R020#735c6b20b695"
+    },
+    {
+      "risk_id": 10,
+      "登记编号": "RISK-0010",
+      "风险类型": "知识产权归属不明",
+      "severity": "高风险",
+      "code": "R003",
+      "evidence_status": "verified",
+      "evidence_complete": true,
+      "replayable": true,
+      "version_label": "旧定义 R001-R020#735c6b20b695",
+      "detail": "旧定义版本证据核验通过：旧定义 R001-R020#735c6b20b695"
+    },
+    {
+      "risk_id": 11,
+      "登记编号": "RISK-0011",
+      "风险类型": "争议解决方式单一",
+      "severity": "低风险",
+      "code": "R015",
+      "evidence_status": "verified",
+      "evidence_complete": true,
+      "replayable": true,
+      "version_label": "旧定义 R001-R020#735c6b20b695",
+      "detail": "旧定义版本证据核验通过：旧定义 R001-R020#735c6b20b695"
+    },
+    {
+      "risk_id": 12,
+      "登记编号": "RISK-0012",
+      "风险类型": "保密条款范围过宽",
+      "severity": "中风险",
+      "code": "R004",
+      "evidence_status": "verified",
+      "evidence_complete": true,
+      "replayable": true,
+      "version_label": "旧定义 R001-R020#735c6b20b695",
+      "detail": "旧定义版本证据核验通过：旧定义 R001-R020#735c6b20b695"
+    },
+    {
+      "risk_id": 13,
+      "登记编号": "RISK-0013",
+      "风险类型": "管辖条款不利",
+      "severity": "中风险",
+      "code": "R005",
+      "evidence_status": "verified",
+      "evidence_complete": true,
+      "replayable": true,
+      "version_label": "旧定义 R001-R020#735c6b20b695",
+      "detail": "旧定义版本证据核验通过：旧定义 R001-R020#735c6b20b695"
+    },
+    {
+      "risk_id": 14,
+      "登记编号": "RISK-0014",
+      "风险类型": "争议解决方式单一",
+      "severity": "低风险",
+      "code": "R015",
+      "evidence_status": "verified",
+      "evidence_complete": true,
+      "replayable": true,
+      "version_label": "旧定义 R001-R020#735c6b20b695",
+      "detail": "旧定义版本证据核验通过：旧定义 R001-R020#735c6b20b695"
+    },
+    {
+      "risk_id": 15,
+      "登记编号": "RISK-0015",
+      "风险类型": "付款条件不明确",
+      "severity": "中风险",
+      "code": "R006",
+      "evidence_status": "verified",
+      "evidence_complete": true,
+      "replayable": true,
+      "version_label": "旧定义 R001-R020#735c6b20b695",
+      "detail": "旧定义版本证据核验通过：旧定义 R001-R020#735c6b20b695"
+    },
+    {
+      "risk_id": 16,
+      "登记编号": "RISK-0016",
+      "风险类型": "验收标准缺失",
+      "severity": "中风险",
+      "code": "R007",
+      "evidence_status": "verified",
+      "evidence_complete": true,
+      "replayable": true,
+      "version_label": "旧定义 R001-R020#735c6b20b695",
+      "detail": "旧定义版本证据核验通过：旧定义 R001-R020#735c6b20b695"
+    },
+    {
+      "risk_id": 17,
+      "登记编号": "RISK-0017",
+      "风险类型": "争议解决方式单一",
+      "severity": "低风险",
+      "code": "R015",
+      "evidence_status": "verified",
+      "evidence_complete": true,
+      "replayable": true,
+      "version_label": "旧定义 R001-R020#735c6b20b695",
+      "detail": "旧定义版本证据核验通过：旧定义 R001-R020#735c6b20b695"
+    },
+    {
+      "risk_id": 18,
+      "登记编号": "RISK-0018",
+      "风险类型": "单方解约权不平",
+      "severity": "高风险",
+      "code": "R008",
+      "evidence_status": "verified",
+      "evidence_complete": true,
+      "replayable": true,
+      "version_label": "旧定义 R001-R020#735c6b20b695",
+      "detail": "旧定义版本证据核验通过：旧定义 R001-R020#735c6b20b695"
+    },
+    {
+      "risk_id": 19,
+      "登记编号": "RISK-0019",
+      "风险类型": "担保条款缺失",
+      "severity": "高风险",
+      "code": "R012",
+      "evidence_status": "verified",
+      "evidence_complete": true,
+      "replayable": true,
+      "version_label": "旧定义 R001-R020#735c6b20b695",
+      "detail": "旧定义版本证据核验通过：旧定义 R001-R020#735c6b20b695"
+    },
+    {
+      "risk_id": 20,
+      "登记编号": "RISK-0020",
+      "风险类型": "损害赔偿范围不清",
+      "severity": "高风险",
+      "code": "R014",
+      "evidence_status": "verified",
+      "evidence_complete": true,
+      "replayable": true,
+      "version_label": "旧定义 R001-R020#735c6b20b695",
+      "detail": "旧定义版本证据核验通过：旧定义 R001-R020#735c6b20b695"
+    },
+    {
+      "risk_id": 21,
+      "登记编号": "RISK-0021",
+      "风险类型": "违约金过高",
+      "severity": "高风险",
+      "code": "R001",
+      "evidence_status": "verified",
+      "evidence_complete": true,
+      "replayable": true,
+      "version_label": "规则包 contract-clause-rules@2.0.0#ccaf47e2eee2",
+      "detail": "版本证据核验通过：规则包 contract-clause-rules@2.0.0#ccaf47e2eee2"
+    },
+    {
+      "risk_id": 22,
+      "登记编号": "RISK-0022",
+      "风险类型": "付款条件不明确",
+      "severity": "中风险",
+      "code": "R006",
+      "evidence_status": "verified",
+      "evidence_complete": true,
+      "replayable": true,
+      "version_label": "规则包 contract-clause-rules@2.0.0#ccaf47e2eee2",
+      "detail": "版本证据核验通过：规则包 contract-clause-rules@2.0.0#ccaf47e2eee2"
+    },
+    {
+      "risk_id": 23,
+      "登记编号": "RISK-0023",
+      "风险类型": "损害赔偿范围不清",
+      "severity": "高风险",
+      "code": "R014",
+      "evidence_status": "verified",
+      "evidence_complete": true,
+      "replayable": true,
+      "version_label": "规则包 contract-clause-rules@2.0.0#ccaf47e2eee2",
+      "detail": "版本证据核验通过：规则包 contract-clause-rules@2.0.0#ccaf47e2eee2"
+    },
+    {
+      "risk_id": 24,
+      "登记编号": "RISK-0024",
+      "风险类型": "违约金与定金并存",
+      "severity": "高风险",
+      "code": "R020",
+      "evidence_status": "verified",
+      "evidence_complete": true,
+      "replayable": true,
+      "version_label": "规则包 contract-clause-rules@2.0.0#ccaf47e2eee2",
+      "detail": "版本证据核验通过：规则包 contract-clause-rules@2.0.0#ccaf47e2eee2"
+    },
+    {
+      "risk_id": 25,
+      "登记编号": "RISK-0025",
+      "风险类型": "知识产权归属不明",
+      "severity": "高风险",
+      "code": "R003",
+      "evidence_status": "verified",
+      "evidence_complete": true,
+      "replayable": true,
+      "version_label": "规则包 contract-clause-rules@2.0.0#ccaf47e2eee2",
+      "detail": "版本证据核验通过：规则包 contract-clause-rules@2.0.0#ccaf47e2eee2"
+    },
+    {
+      "risk_id": 26,
+      "登记编号": "RISK-0026",
+      "风险类型": "争议解决方式单一",
+      "severity": "低风险",
+      "code": "R015",
+      "evidence_status": "verified",
+      "evidence_complete": true,
+      "replayable": true,
+      "version_label": "规则包 contract-clause-rules@2.0.0#ccaf47e2eee2",
+      "detail": "版本证据核验通过：规则包 contract-clause-rules@2.0.0#ccaf47e2eee2"
+    },
+    {
+      "risk_id": 27,
+      "登记编号": "RISK-0027",
+      "风险类型": "保密条款范围过宽",
+      "severity": "中风险",
+      "code": "R004",
+      "evidence_status": "verified",
+      "evidence_complete": true,
+      "replayable": true,
+      "version_label": "规则包 contract-clause-rules@2.0.0#ccaf47e2eee2",
+      "detail": "版本证据核验通过：规则包 contract-clause-rules@2.0.0#ccaf47e2eee2"
+    },
+    {
+      "risk_id": 28,
+      "登记编号": "RISK-0028",
+      "风险类型": "管辖条款不利",
+      "severity": "中风险",
+      "code": "R005",
+      "evidence_status": "verified",
+      "evidence_complete": true,
+      "replayable": true,
+      "version_label": "规则包 contract-clause-rules@2.0.0#ccaf47e2eee2",
+      "detail": "版本证据核验通过：规则包 contract-clause-rules@2.0.0#ccaf47e2eee2"
+    },
+    {
+      "risk_id": 29,
+      "登记编号": "RISK-0029",
+      "风险类型": "争议解决方式单一",
+      "severity": "低风险",
+      "code": "R015",
+      "evidence_status": "verified",
+      "evidence_complete": true,
+      "replayable": true,
+      "version_label": "规则包 contract-clause-rules@2.0.0#ccaf47e2eee2",
+      "detail": "版本证据核验通过：规则包 contract-clause-rules@2.0.0#ccaf47e2eee2"
+    },
+    {
+      "risk_id": 30,
+      "登记编号": "RISK-0030",
+      "风险类型": "付款条件不明确",
+      "severity": "中风险",
+      "code": "R006",
+      "evidence_status": "verified",
+      "evidence_complete": true,
+      "replayable": true,
+      "version_label": "规则包 contract-clause-rules@2.0.0#ccaf47e2eee2",
+      "detail": "版本证据核验通过：规则包 contract-clause-rules@2.0.0#ccaf47e2eee2"
+    },
+    {
+      "risk_id": 31,
+      "登记编号": "RISK-0031",
+      "风险类型": "验收标准缺失",
+      "severity": "中风险",
+      "code": "R007",
+      "evidence_status": "verified",
+      "evidence_complete": true,
+      "replayable": true,
+      "version_label": "规则包 contract-clause-rules@2.0.0#ccaf47e2eee2",
+      "detail": "版本证据核验通过：规则包 contract-clause-rules@2.0.0#ccaf47e2eee2"
+    },
+    {
+      "risk_id": 32,
+      "登记编号": "RISK-0032",
+      "风险类型": "争议解决方式单一",
+      "severity": "低风险",
+      "code": "R015",
+      "evidence_status": "verified",
+      "evidence_complete": true,
+      "replayable": true,
+      "version_label": "规则包 contract-clause-rules@2.0.0#ccaf47e2eee2",
+      "detail": "版本证据核验通过：规则包 contract-clause-rules@2.0.0#ccaf47e2eee2"
+    },
+    {
+      "risk_id": 33,
+      "登记编号": "RISK-0033",
+      "风险类型": "担保条款缺失",
+      "severity": "高风险",
+      "code": "R012",
+      "evidence_status": "verified",
+      "evidence_complete": true,
+      "replayable": true,
+      "version_label": "规则包 contract-clause-rules@2.0.0#ccaf47e2eee2",
+      "detail": "版本证据核验通过：规则包 contract-clause-rules@2.0.0#ccaf47e2eee2"
+    },
+    {
+      "risk_id": 34,
+      "登记编号": "RISK-0034",
+      "风险类型": "损害赔偿范围不清",
+      "severity": "高风险",
+      "code": "R014",
+      "evidence_status": "verified",
+      "evidence_complete": true,
+      "replayable": true,
+      "version_label": "规则包 contract-clause-rules@2.0.0#ccaf47e2eee2",
+      "detail": "版本证据核验通过：规则包 contract-clause-rules@2.0.0#ccaf47e2eee2"
+    }
+  ],
+  "conflicts": [
+    {
+      "type": "rule_enabled_state_conflict",
+      "code": "R008",
+      "legacy_version": "旧定义 R001-R020#735c6b20b695",
+      "active_package": "2.0.0",
+      "active_digest": "sha256:ccaf47e2eee2af9cb3868e0aa1c79e29167dc04e05f70458ba91072d4767e100",
+      "detail": "旧版任务钉选的旧定义集仍启用 R008，当前生效规则包 2.0.0 已携带停用决定；旧任务按其钉选版本继续出命中，新扫描按新包不再出该规则，两份结果必须分别归因到各自版本，不得互相覆盖。",
+      "affected": {
+        "runs": [
+          1
+        ],
+        "reports": [
+          3
+        ],
+        "risks": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      }
+    }
+  ],
+  "id": 3,
+  "audit_no": "AUDIT-0003"
+}

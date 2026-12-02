@@ -1,0 +1,20 @@
+{
+  "state_id": "legacy-operational-state-2026-11-30",
+  "name": "旧审查台规则运行状态（规则包迁移前导出）",
+  "updated_at": "2026-11-30T18:30:00+08:00",
+  "source": "旧版 R 编号规则引擎（app.services.rule_engine.RULES）+ 审查规则模块启用/禁用留痕",
+  "operator": "张法务",
+  "status": "已归档",
+  "overrides": [
+    {
+      "legacy_code": "R008",
+      "enabled": false,
+      "decision": "停用",
+      "reason": "单方解约权规则在多份合同条款上误报，法务决定停用，待修订后以新版本规则包回归",
+      "operator": "张法务",
+      "decided_at": "2026-11-20T10:15:00+08:00",
+      "evidence": "审查规则 RULE-0005（生效版本 vR008）禁用留痕；停用单 DEACT-R008-20261120",
+      "state_id": "legacy-operational-state-2026-11-30"
+    }
+  ]
+}

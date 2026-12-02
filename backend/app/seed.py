@@ -148,12 +148,12 @@ SEED_ROWS: dict[str, list[dict[str, Any]]] = {
             "生效版本": "vR002", "备注说明": "风险等级：高风险",
         },
         {
-            "id": 5, "status": "已确认", "pending": False, "abnormal": False,
+            "id": 5, "status": "草稿", "pending": True, "abnormal": False,
             "规则名称": "单方解约权不平衡", "适用情形": "终止条款",
             "触发条件": "一方有权任意单方解除合同",
             "建议方案": "平衡双方解除权，明确解除条件",
-            "登记编号": "RULE-0005", "负责人": "系统导入",
-            "生效版本": "vR008", "备注说明": "风险等级：高风险",
+            "登记编号": "RULE-0005", "负责人": "张法务",
+            "生效版本": "vR008", "备注说明": "风险等级：高风险；已停用（DEACT-R008-20261120），停用决定随规则包迁移保留",
         },
         {
             "id": 6, "status": "草稿", "pending": True, "abnormal": False,
@@ -300,4 +300,50 @@ SEED_ROWS: dict[str, list[dict[str, Any]]] = {
         "登记编号": "KNOW-0001", "负责人": "张法务",
         "生效版本": "v1", "备注说明": "典型：IP归属不清导致维权失败",
     }],
+    # ============================================================
+    # 规则包版本化迁移子系统（以 modules KV 表持久化，承接存量数据库：
+    # Store 启动时对新 key 执行 INSERT OR IGNORE，旧库自动补建）。
+    # ============================================================
+    # 旧审查台运行期规则状态导出：R008 的停用决定是迁移必须保留的决策证据。
+    "rule_legacy_state": [
+        {
+            "id": 1,
+            "state_id": "legacy-operational-state-2026-11-30",
+            "name": "旧审查台规则运行状态（规则包迁移前导出）",
+            "updated_at": "2026-11-30T18:30:00+08:00",
+            "source": "旧版 R 编号规则引擎 + 审查规则模块启用/禁用留痕",
+            "operator": "张法务",
+            "status": "已归档",
+            "overrides": [
+                {
+                    "legacy_code": "R008",
+                    "enabled": False,
+                    "decision": "停用",
+                    "reason": "单方解约权规则在多份合同条款上误报，法务决定停用，待修订后以新版本规则包回归",
+                    "operator": "张法务",
+                    "decided_at": "2026-11-20T10:15:00+08:00",
+                    "evidence": "审查规则 RULE-0005（生效版本 vR008）禁用留痕；停用单 DEACT-R008-20261120",
+                    "state_id": "legacy-operational-state-2026-11-30",
+                }
+            ],
+        }
+    ],
+    # 已登记的规则包部署记录（含完整包定义与核验结果，供重放）。
+    "rule_package": [],
+    # 规则包运行时指针：当前生效包、上一可用包（回滚/兜底）。
+    "rule_package_runtime": [
+        {
+            "id": 1,
+            "active_package_id": None,
+            "last_good_package_id": None,
+            "fallback_source": "legacy-engine",
+            "updated_at": None,
+        }
+    ],
+    # 版本化扫描运行（旧定义通道 / 规则包通道各一笔，含逐条款原文与命中）。
+    "rule_scan_run": [],
+    # 上线前后双跑批次（把同一批条款的旧/新两个结果分别登记风险）。
+    "rule_dual_batch": [],
+    # 重放审计报告（每笔实际采用的整套定义与旧风险可重放性核对）。
+    "rule_replay_audit": [],
 }

@@ -75,3 +75,53 @@ npm run dev
 - 各模块的校验和状态流转位于对应的服务文件中。
 - 列表接口统一返回 `{ items, total, page, size }`，动作接口统一返回 `{ ok, message }`。
 - 状态流转只允许在 `app/services` 里改，路由层不做业务判断。
+
+## 审查规则包迁移与可重放版本
+
+旧规则以 `R001`…`R020` 编号、平铺关键词和正则保存在 `backend/app/services/rule_engine.py`。
+现已迁移为带 `manifest`、`rules_digest` 与包 `checksum` 的**审查规则包**
+（格式 `contract-review.rule-package/1`），实现版本可重放、部署可核验、存量库可承接：
+
+- 核心格式与引擎：`backend/app/rulepack/`（规范化摘要、迁移器、核验器、同语义扫描、等价比对）。
+- 治理服务与接口：`backend/app/services/rule_package_service.py`、
+  `backend/app/routers/rule_packages.py`（前缀 `/api/rule-packages`，路由先于通用 `/{module}` 注册）。
+- 构建/验收 CLI：`backend/scripts/rulepack_cli.py`（`build` / `verify` / `snapshot-legacy` / `scenario` / `replay`）；
+  制品与报告在 `backend/rule_packages/`，详见 `backend/rule_packages/README.md`。
+- 前端控制台：侧边栏「规则包迁移核验」（路由 `/rule-packages`，`frontend/src/views/RulePackageView.vue`）。
+- 测试：`backend/tests/test_rule_package_migration.py`（14 项，覆盖保真迁移、R008 停用携带、
+  核验闸门、失败包兜底、单报告单版本、双跑分别登记、登记证据核对与建议传递、
+  旧证据缺失识别、版本冲突、存量库升级与 CLI 端到端）。
+
+关键保证：
+
+1. **迁移保真**：未编辑规则对同一条款的命中、等级、建议逐字段不变；R008 的停用决定
+   （旧运行状态证据 `rule_legacy_state` / `legacy_operational_state.json`）以
+   `enabled=false` 迁入新包，不会因格式变化丢失。
+2. **一报告一版本**：扫描报告与每条风险都携带同一 VersionRef（包 id@version +  sha256 摘要）；
+   风险正式「登记风险」时核对证据，核验通过才生成修正建议并把版本摘要传入建议记录；
+   证据造假/版本不可加载会阻止正式登记。
+3. **切换安全**：规则包校验失败只登记 `rejected` 留痕，不移动生效指针；
+   包未激活或无包时，扫描自动回退到始终在线的旧 R 定义引擎，已有合同始终有一套可用规则；
+   失败包不得出具正式风险。
+4. **法务前后核验**：`/equivalence` 与 CLI `scenario` 用同一份 8 条示例条款
+   （`rule_engine.SAMPLE_CONTRACT_CLAUSES` / `rule_packages/sample_clauses.json`）
+   比对旧定义与新包；`/dual-run` 恢复旧定义扫描并立即同条款新扫描，两个结果分别建报告、
+   分别登记风险（旧通道保留 R008 命中，新包按停用决定不产出）。
+5. **旧报告溯源与重放审计**：`/replay-audit` 核对每笔实际采用的整套定义能否重载复算；
+   旧报告/旧风险只保留 `scan-v1` 等旧版本字样或 R 编号时，标记
+   `missing_version_evidence`，能按旧编号映射回定义（含「单方解约权不平衡」→ R008 的文案兼容），
+   但不补造摘要证据；钉选旧版本仍在扫描的任务与新包 R008 停用之间的冲突会被显式列出。
+6. **存量数据库承接**：规则包子系统使用既有 SQLite `modules` KV 表新增
+   `rule_package` / `rule_package_runtime` / `rule_scan_run` / `rule_dual_batch` /
+   `rule_replay_audit` / `rule_legacy_state` 六个键；`Store` 启动对新键
+   `INSERT OR IGNORE`，旧库无需迁移脚本即可补建，旧模块数据原样保留。
+
+快速验收：
+
+```bash
+cd backend
+.venv/bin/python -m pytest tests/ -q                      # 30 项测试
+.venv/bin/python scripts/rulepack_cli.py build             # 构建可核验新包
+.venv/bin/python scripts/rulepack_cli.py scenario          # 全链路切换验收并出报告
+.venv/bin/python scripts/rulepack_cli.py replay            # 重放审计
+```
